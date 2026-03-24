@@ -1,10 +1,8 @@
 package module3;
 
-import java.util.Scanner;
+import inputCheckException.InputChecker;
 
 public class Person {
-
-    public static final Scanner SCANNER = new Scanner(System.in);
 
     private String firstName;
     private String lastName;
@@ -21,14 +19,9 @@ public class Person {
     }
 
     public void input(){
-        System.out.println("Input first name: ");
-        changeName(SCANNER.nextLine(), "");
-
-        System.out.println("Input last name: ");
-        changeName("", SCANNER.nextLine());
-
-        System.out.println("Input year of birth: ");
-        this.birthYear = SCANNER.nextInt();
+        changeName(InputChecker.inputString("Input first name:"), "");
+        changeName("", InputChecker.inputString("Input last name:"));
+        this.birthYear = InputChecker.inputInteger("Input year of birth:");
     }
 
     public void output(){
@@ -64,6 +57,9 @@ public class Person {
     }
 
     public void setBirthYear(int birthYear) {
+        while(birthYear < 1950) {
+            birthYear = InputChecker.inputInteger("Impossible year of birth!\nInput year of birth:");
+        }
         this.birthYear = birthYear;
     }
 }
@@ -72,12 +68,14 @@ class Main{
     public static void main(String[] args) {
         Person[] p = new Person[5];
 
-        p[0] = new Person();
-        p[0].setFirstName("Alice");
-        p[0].setLastName("One");
-        p[0].setBirthYear(2001);
+        for (int i = 0; i < p.length; i++) {
+            p[i] = new Person();
+            p[i].setFirstName(InputChecker.inputString("Input first name:"));
+            p[i].setLastName(InputChecker.inputString("Input last name:"));
+            p[i].setBirthYear(InputChecker.inputInteger("Input year of birth:"));
+        }
 
-        p[1] = new Person("Den", "Two");
+       /* p[1] = new Person("Den", "Two");
         p[1].setBirthYear(2002);
 
         p[2] = new Person("Ann", "Three");
@@ -86,13 +84,13 @@ class Main{
         p[3] = new Person("Jack", "Four");
         p[3].setBirthYear(2004);
 
-        p[4] = new Person("Unknown", "Five");
+        p[4] = new Person("Unknown", "Five");*/
 
         for(Person per: p){
             per.output();
         }
 
-        p[4].input();
-        p[4].output();
+        p[p.length-1].input();
+        p[p.length-1].output();
     }
 }

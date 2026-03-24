@@ -1,5 +1,7 @@
 package module5.task3;
 
+import inputCheckException.InputChecker;
+
 import java.util.Objects;
 
 public class Car {
@@ -7,10 +9,17 @@ public class Car {
     private int yearOfProduction;
     private int capacity;
 
+    public Car() {}
+
     public Car(String type, int yearOfProduction, int capacity) {
-        this.type = type;
-        this.yearOfProduction = yearOfProduction;
-        this.capacity = capacity;
+        setType(type);
+        setYearOfProduction(yearOfProduction);
+        setCapacity(capacity);
+    }
+    public void inputCar(){
+        setType(InputChecker.inputString("Input car type: "));
+        setYearOfProduction(InputChecker.inputInteger("Input year of production: "));
+        setCapacity(InputChecker.inputInteger("Input capacity: "));
     }
 
     public static Car[] sortByYear(Car[] cars){
@@ -74,5 +83,27 @@ public class Car {
 
     public int getCapacity() {
         return capacity;
+    }
+
+    private void setType(String type) {
+        this.type = type;
+    }
+
+    private void setYearOfProduction(int yearOfProduction) {
+        while(true){
+            try{
+                if(yearOfProduction < 1900 || yearOfProduction > 2026)
+                    throw new IllegalArgumentException("Year of production must be from 1900 to 2026.");
+                else break;
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+            yearOfProduction = InputChecker.inputInteger("Input year of production: ");
+        }
+        this.yearOfProduction = yearOfProduction;
+    }
+
+    private void setCapacity(int capacity) {
+        this.capacity = capacity;
     }
 }

@@ -1,16 +1,14 @@
 package module3;
 
-import java.util.Scanner;
+import inputCheckException.InputChecker;
 
 public class TriangleAreaCalculator {
-     public static final Scanner SCANNER = new Scanner(System.in);
     public static void main(String[] args) {
         int[] s = new int[3];
         double area;
         double p = 0;
         for(int i = 0; i < 3; i++){
-            System.out.printf(" Input side %d: \n", i + 1);
-            s[i] = SCANNER.nextInt();
+            s[i] = InputChecker.inputInteger("Input side %d: ".formatted(i + 1));
             p += s[i];
         }
         p /= 2;

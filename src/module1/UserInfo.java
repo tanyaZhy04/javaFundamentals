@@ -1,16 +1,13 @@
 package module1;
 
-import java.util.Scanner;
+import inputCheckException.InputChecker;
 
 public class UserInfo {
-    public static final Scanner SCANNER =  new Scanner(System.in);
 
     public static void main(String[] args){
         String name, address;
-        System.out.println("What is your name?");
-        name = SCANNER.nextLine();
-        System.out.println("Where do you live, " + name + "?");
-        address = SCANNER.nextLine();
+        name = InputChecker.inputString("What is your name?");
+        address = InputChecker.inputString("Where do you live, " + name + "?");
         System.out.println("Name: " + name + ", Address: " + address);
     }
 }

@@ -1,10 +1,11 @@
 package module5.task1;
 
+import inputCheckException.InputChecker;
+
 import java.util.Scanner;
 
 public class FindAmongFiveNumbers {
 
-    public static final Scanner SC = new Scanner(System.in);
     public static int searchPositionOfSecondPositive(int[] nums){
         int index = -1;
         for (int i = 0, counter = 0; i < nums.length; i++) {
@@ -45,9 +46,7 @@ public class FindAmongFiveNumbers {
         int[] nums = new int[5];
 
         for (int i = 0; i < nums.length; i++) {
-            System.out.printf("Input %d number\n", i + 1);
-            nums[i] = SC.nextInt();
-            SC.nextLine();
+            nums[i] = InputChecker.inputInteger("Input " + (i + 1) + " number");
         }
 
         System.out.println("Index of the second positive : " + searchPositionOfSecondPositive(nums));

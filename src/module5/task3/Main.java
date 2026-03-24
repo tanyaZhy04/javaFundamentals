@@ -12,7 +12,11 @@ public class Main {
             new Car("Cabriolet", 1995, 6),
             new Car("Limousine", 2000, 10),
             new Car("SUV", 2018, 8)};*/
-        Car[] cars = new Car[]{
+
+        Car c = new Car();
+        c.inputCar();
+
+        Car[] cars = new Car[]{ c,
                 new Car("Sedan", 2005, 4),
                 new Car("Limousine", 2005, 8),
                 new Car("Van", 2000, 10),
@@ -31,6 +35,4 @@ public class Main {
         System.out.println("\nModel "+ year + " year :\n" + Arrays.toString(Car.findByYear(cars,  year)));
         System.out.println("\nSorted by year cars array:\n" + Arrays.toString(Car.sortByYear(cars)));
     }
-
-
 }

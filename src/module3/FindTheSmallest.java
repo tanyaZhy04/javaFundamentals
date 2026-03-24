@@ -1,15 +1,14 @@
 package module3;
 
-import java.util.Scanner;
+import inputCheckException.InputChecker;
 
 public class FindTheSmallest {
 
-    public static final Scanner SCANNER = new Scanner(System.in);
+
     public static void main(String[] args) {
         int[] num = new int[3];
         for(int i = 0; i < 3; i++){
-            System.out.printf(" Input number %d: \n", i + 1);
-            num[i] = SCANNER.nextInt();
+            num[i] = InputChecker.inputInteger("Input number %d: ".formatted(i + 1));
         }
         System.out.println("The smallest number is " + min(min(num[0],num[1]), num[2]));
     }

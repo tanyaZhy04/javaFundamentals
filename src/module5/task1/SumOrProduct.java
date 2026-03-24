@@ -1,10 +1,10 @@
 package module5.task1;
 
+import inputCheckException.InputChecker;
+
 import java.util.Scanner;
 
 public class SumOrProduct {
-
-    public static final Scanner SC = new Scanner(System.in);
 
     public static int culcSumOrProduct(int[] nums){
         int sum = 0;
@@ -29,9 +29,7 @@ public class SumOrProduct {
         int[] nums = new int[10];
 
         for (int i = 0; i < 10; i++) {
-            System.out.printf("Input %d number\n", i + 1);
-            nums[i] = SC.nextInt();
-            SC.nextLine();
+            nums[i] = InputChecker.inputInteger("Input " + (i + 1) + " number");
         }
 
         System.out.println("Result : " + culcSumOrProduct(nums));
