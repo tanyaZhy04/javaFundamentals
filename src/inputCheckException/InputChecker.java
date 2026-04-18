@@ -1,7 +1,5 @@
 package inputCheckException;
 
-import module4.Dog.Breed;
-
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -56,7 +54,7 @@ public class InputChecker {
                 System.out.println(message);
                 System.out.println("Value should be from the list:\n" + (Arrays.toString(enumClass.getEnumConstants())));
                 s = SCANNER.nextLine();
-                enumValue = Enum.valueOf(enumClass, s);
+                enumValue = Enum.valueOf(enumClass, s.toUpperCase());
                 return enumValue;
             }catch(IllegalArgumentException e){
                 System.out.println("\nIllegal argument! Please input correct value.");
